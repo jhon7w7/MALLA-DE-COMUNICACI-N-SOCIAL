@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Malla Curricular Interactiva</title>
+  <style>
+    body { font-family: sans-serif; background: #f0f0f0; padding: 20px; }
+    h1, h2 { font-weight: 600; }
+    .semestre { margin-bottom: 40px; }
+    .ramo {
+      display: inline-block;
+      margin: 5px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+    .aprobado { background-color: #888 !important; text-decoration: line-through; }
+    .bloqueado { background-color: #ccc !important; pointer-events: none; }
+    .optativa { background-color: #fff !important; color: #333; border: 2px dashed #aaa; }
+
+    .s1 { background-color: #0074D9; }
+    .s2 { background-color: #2ECC40; }
+    .s3 { background-color: #FF851B; }
+    .s4 { background-color: #B10DC9; }
+    .s5 { background-color: #FFDC00; }
+    .s6 { background-color: #85144b; }
+    .s7 { background-color: #3D9970; }
+    .s8 { background-color: #39CCCC; }
+    .s9 { background-color: #111111; }
+  </style>
+</head>
+<body>
+
+  <h1>Malla Curricular: Comunicación Social (UMSS)</h1>
+
+  <!-- Semestre 1 -->
+  <div class="semestre">
+    <h2>Primer Semestre</h2>
+    <div id="exprOral" class="ramo s1" onclick="activar('exprOral', [])">Expresión Oral</div>
+    <div id="socio1" class="ramo s1" onclick="activar('socio1', ['socio2'])">Teorías Sociológicas I</div>
+    <div id="filosofia" class="ramo s1" onclick="activar('filosofia', ['logica'])">Fund. de la Filosofía</div>
+    <div id="investDoc" class="ramo s1" onclick="activar('investDoc', [])">Investigación Documental</div>
+    <div id="histMundo" class="ramo s1" onclick="activar('histMundo', ['histLat'])">Historia Com. Mundo</div>
+    <div id="psicoFund" class="ramo s1" onclick="activar('psicoFund', ['psicoSocial'])">Fund. Psicológicos</div>
+  </div>
+
+  <!-- Semestre 2 -->
+  <div class="semestre">
+    <h2>Segundo Semestre</h2>
+    <div id="comEscrita" class="ramo s2 bloqueado">Comunicación Escrita</div>
+    <div id="socio2" class="ramo s2 bloqueado">Teorías Sociológicas II</div>
+    <div id="antropo" class="ramo s2 bloqueado">Antropología Social</div>
+    <div id="logica" class="ramo s2 bloqueado">Lógica</div>
+    <div id="histLat" class="ramo s2 bloqueado">Historia Latinoamericana</div>
+    <div id="psicoSocial" class="ramo s2 bloqueado">Psicología Social</div>
+    <div id="quechua" class="ramo s2 optativa bloqueado">Quechua I (Optativa)</div>
+  </div>
+
+  <!-- Semestre 3 -->
+  <div class="semestre">
+    <h2>Tercer Semestre</h2>
+    <div id="epistemologia" class="ramo s3 bloqueado" onclick="activar('epistemologia', ['metodologia'])">Epistemología</div>
+    <div id="fotoBasica" class="ramo s3 bloqueado" onclick="activar('fotoBasica', ['fotoAvanzada'])">Fotografía Básica</div>
+    <div id="radio" class="ramo s3 bloqueado" onclick="activar('radio', ['sonido'])">Taller de Radio</div>
+    <div id="comLatAm" class="ramo s3 bloqueado">Com. América Latina</div>
+  </div>
+
+  <!-- Semestre 4 -->
+  <div class="semestre">
+    <h2>Cuarto Semestre</h2>
+    <div id="metodologia" class="ramo s4 bloqueado" onclick="activar('metodologia', ['trabajoCampo'])">Metodología Investigación</div>
+    <div id="fotoAvanzada" class="ramo s4 bloqueado">Fotografía Avanzada</div>
+    <div id="sonido" class="ramo s4 bloqueado">Producción Sonora</div>
+    <div id="cineIntro" class="ramo s4 bloqueado">Introducción al Cine</div>
+  </div>
+
+  <!-- Semestre 5 -->
+  <div class="semestre">
+    <h2>Quinto Semestre</h2>
+    <div id="trabajoCampo" class="ramo s5 bloqueado" onclick="activar('trabajoCampo', ['seminario'])">Trabajo de Campo</div>
+    <div id="television" class="ramo s5 bloqueado">Producción Televisiva</div>
+    <div id="discurso" class="ramo s5 bloqueado">Análisis del Discurso</div>
+    <div id="cineDocumental" class="ramo s5 bloqueado">Cine Documental</div>
+  </div>
+
+  <!-- Semestre 6 -->
+  <div class="semestre">
+    <h2>Sexto Semestre</h2>
+    <div id="seminario" class="ramo s6 bloqueado">Seminario de Investigación</div>
+    <div id="periodismoDigital" class="ramo s6 bloqueado">Periodismo Digital</div>
+    <div id="teatroCom" class="ramo s6 bloqueado">Taller de Teatro</div>
+    <div id="quechua2" class="ramo s6 optativa bloqueado">Quechua II (Optativa)</div>
+  </div>
+
+  <!-- Semestre 7 -->
+  <div class="semestre">
+    <h2>Séptimo Semestre</h2>
+    <div id="tesis1" class="ramo s7 bloqueado">Tesis I</div>
+    <div id="comEstrat" class="ramo s7 bloqueado">Comunicación Estratégica</div>
+    <div id="publicidad" class="ramo s7 bloqueado">Publicidad y Medios</div>
+  </div>
+
+  <!-- Semestre 8 -->
+  <div class="semestre">
+    <h2>Octavo Semestre</h2>
+    <div id="tesis2" class="ramo s8 bloqueado">Tesis II</div>
+    <div id="cineBol" class="ramo s8 bloqueado">Cine Boliviano</div>
+    <div id="eduPopular" class="ramo s8 bloqueado">Com. Popular</div>
+  </div>
+
+  <!-- Semestre 9 -->
+  <div class="semestre">
+    <h2>Noveno Semestre</h2>
+    <div id="defensaFinal" class="ramo s9 bloqueado">Defensa Final</div>
+    <div id="practicaProf" class="ramo s9 bloqueado">Práctica Profesional</div>
+  </div>
+
+  <script>
+    function activar(id, desbloquea) {
+      const ramo = document.getElementById(id);
+      const aprobado = ramo.classList.contains('aprobado');
+      if (!aprobado) {
+        ramo.classList.add('aprobado');
+        desbloquea.forEach(dep => {
+          const target = document.getElementById(dep);
+          if (target && target.classList.contains('bloqueado')) {
+            target.classList.remove('bloqueado');
+          }
+        });
+      } else {
+        ramo.classList.remove('aprobado');
+        desbloquea.forEach(dep => {
+          const target = document.getElementById(dep);
+          if (target) {
+            target.classList.add('bloqueado');
+            target.classList.remove('aprobado');
+          }
+        });
+      }
+    }
+  </script>
+
+</body>
+</html>
